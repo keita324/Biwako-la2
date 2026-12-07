@@ -14,6 +14,7 @@
   <meta property="og:image" content="https://dticket.docomo.ne.jp/11030001/21030001/ticket-resources/stage-img/260806BWHS13_7_1.png">
   <meta property="twitter:card" content="summary">
 
+  <link rel="preload" as="image" href="assets/img/photo/hero-1.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@500;700;900&display=swap" rel="stylesheet">
@@ -62,10 +63,14 @@
   </div>
   <!-- 背景：びわ湖大花火大会の写真がゆっくり切り替わる -->
   <div class="hero__bg" aria-hidden="true">
-    <div class="hero__slide is-active"><img src="assets/img/photo/poster-wide.webp" alt="" fetchpriority="high"></div>
-    <div class="hero__slide"><img data-src="assets/img/photo/red.webp" alt=""></div>
-    <div class="hero__slide"><img data-src="assets/img/photo/night-blue.webp" alt=""></div>
-    <div class="hero__slide"><img data-src="assets/img/photo/pier.webp" alt=""></div>
+    <div class="hero__slide is-active"><img src="assets/img/photo/hero-1.webp" alt="" fetchpriority="high"></div>
+    <div class="hero__slide"><img data-src="assets/img/photo/hero-2.webp" alt=""></div>
+    <div class="hero__slide"><img data-src="assets/img/photo/hero-3.webp" alt=""></div>
+    <div class="hero__slide"><img data-src="assets/img/photo/hero-4.webp" alt=""></div>
+  </div>
+  <div class="hero__progress" aria-hidden="true">
+    <span class="hero__count"><b>01</b> / 04</span>
+    <span class="hero__bars"><i class="is-active"></i><i></i><i></i><i></i></span>
   </div>
   <div class="wave" aria-hidden="true">
     <svg viewBox="0 0 1440 70" preserveAspectRatio="none"><path class="wave__fill" d="M0 40 C 220 4, 440 4, 720 34 S 1220 66, 1440 24 V70 H0 Z"/><path class="wave__line" d="M0 40 C 220 4, 440 4, 720 34 S 1220 66, 1440 24"/></svg>
@@ -81,7 +86,7 @@
           <h2 class="sec__title">大会概要</h2>
         </header>
         <div class="sec__body">
-        <dl class="outline js-reveal">
+        <dl class="outline js-stagger">
           <div><dt>開催日</dt><dd>2026年8月6日（木）</dd></div>
           <div><dt>開催時間</dt><dd>19:30-20:30予定</dd></div>
           <div><dt>会場</dt><dd>滋賀県営大津港沖水面一帯</dd></div>
@@ -211,7 +216,7 @@
       </section>
 
 
-      <figure class="band" aria-hidden="true"><img src="assets/img/photo/city.webp" alt="" loading="lazy" decoding="async"></figure>
+      <figure class="band" aria-hidden="true"><img src="assets/img/photo/band-1.webp" alt="" loading="lazy" decoding="async"></figure>
 
       <!-- 席種・お申込み -->
       <section class="sec sec--wide sec--tint" id="seat-type">
@@ -233,7 +238,8 @@
 
         <!--
           席種カード：販売中は class="seat"、完売は class="seat is-soldout"。
-          完売カードは自動で「完売席種を見る」にまとめられ、購入ボタンが押せなくなります。
+          data-cat（free / chair / pair / group）でカテゴリ分けされ、販売中の席種が先に並びます。
+          完売の席種は購入ボタンが押せなくなります。
         -->
         <div class="seats" id="seats">
 <article class="seat is-soldout js-reveal" data-cat="free">
@@ -533,13 +539,15 @@
       </section>
 
       <!-- 注意事項 -->
+      <figure class="band" aria-hidden="true"><img src="assets/img/photo/band-2.webp" alt="" loading="lazy" decoding="async"></figure>
+
       <section class="sec sec--paper" id="notice">
         <div class="sec__inner">
         <header class="sec__head js-reveal">
           <h2 class="sec__title">注意事項</h2>
         </header>
         <div class="sec__body">
-        <ul class="notices js-reveal">
+        <ul class="notices js-stagger">
           <li>一部席種を除き、全て電子チケットでの受取りになります。</li>
           <li>会場一帯は大混雑が予想されます。</li>
           <li>交通規制により周辺道路は非常に混み合いますので、公共交通機関でのご来場にご協力下さい。</li>
@@ -689,7 +697,7 @@
 
     <!-- 下部CTA -->
 <div class="closing" id="closing">
-  <div class="closing__bg" aria-hidden="true"><img src="assets/img/photo/blue.webp" alt="" loading="lazy" decoding="async"></div>
+  <div class="closing__bg" aria-hidden="true"><img src="assets/img/photo/closing.webp" alt="" loading="lazy" decoding="async"></div>
   <div class="closing__inner js-reveal">
     <img class="closing__logo" src="assets/img/logo.png" alt="" width="708" height="422" loading="lazy">
     <p class="closing__date"><span>2026年8月6日（木）</span> <span>19:30-20:30予定</span></p>

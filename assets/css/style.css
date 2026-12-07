@@ -338,6 +338,39 @@ summary { cursor: pointer; }
 
 .hero__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 32px; width: 100%; }
 
+/* 写真の枚数と進み具合 */
+.hero__progress {
+  position: absolute; z-index: 2;
+  right: clamp(20px, 3vw, 48px); bottom: clamp(70px, 9vw, 120px);
+  display: flex; align-items: center; gap: 16px;
+  font-family: var(--ff-latin);
+  font-size: 15px;
+  letter-spacing: .1em;
+  line-height: 1;
+  color: rgba(255, 255, 255, .8);
+}
+.hero__count b { font-weight: 600; color: #fff; }
+.hero__bars { display: flex; gap: 6px; }
+.hero__bars i {
+  position: relative;
+  width: 36px; height: 2px;
+  background: rgba(255, 255, 255, .3);
+  overflow: hidden;
+}
+.hero__bars i::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: #fff;
+  transform: scaleX(0); transform-origin: left;
+}
+.hero__bars i.is-done::after { transform: scaleX(1); }
+.hero__bars i.is-active::after { animation: bar 7s linear forwards; }
+@keyframes bar { to { transform: scaleX(1); } }
+.js .hero__progress { opacity: 0; }
+.js .is-loaded .hero__progress { animation: fadein 1.2s ease 1.6s forwards; }
+@keyframes fadein { to { opacity: 1; } }
+@media (max-width: 899px) { .hero__progress { display: none; } }
+
 /* 波（ロゴの水面ラインに合わせた区切り） */
 .wave { position: absolute; z-index: 3; left: 0; right: 0; bottom: -1px; height: clamp(36px, 5vw, 70px); pointer-events: none; }
 .wave svg { display: block; width: 100%; height: 100%; overflow: visible; }
@@ -394,6 +427,8 @@ summary { cursor: pointer; }
   object-fit: cover;
   will-change: transform;
 }
+.js .band { clip-path: inset(14% 8% 14% 8%); transition: clip-path 1.6s var(--ease); }
+.js .band.is-in { clip-path: inset(0 0 0 0); }
 
 /* --------------------------------------------------------------------------
    セクション
@@ -434,6 +469,27 @@ summary { cursor: pointer; }
   transition-delay: var(--d, 0s);
 }
 .js .js-reveal.is-in { opacity: 1; transform: none; }
+
+/* 見出し：1文字ずつ */
+.js .sec__head.js-reveal { opacity: 1; transform: none; }
+.sec__title .char { display: inline-block; }
+.js .sec__title .char {
+  opacity: 0;
+  transform: translateY(.5em);
+  filter: blur(4px);
+  transition: opacity .8s var(--ease), transform .8s var(--ease), filter .8s var(--ease);
+  transition-delay: calc(var(--i) * .06s);
+}
+.js .sec__head.is-in .sec__title .char { opacity: 1; transform: none; filter: blur(0); }
+
+/* 一覧：上から順に */
+.js .js-stagger > * {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity .7s var(--ease), transform .7s var(--ease);
+  transition-delay: var(--d, 0s);
+}
+.js .js-stagger.is-in > * { opacity: 1; transform: none; }
 
 /* --------------------------------------------------------------------------
    大会概要
@@ -574,11 +630,44 @@ summary { cursor: pointer; }
 .filter__btn:hover { border-color: var(--ink); }
 .filter__btn.is-active { background: var(--ink); border-color: var(--ink); color: var(--night); font-weight: 700; }
 
-.seats__title { margin: 0 0 18px; font-family: var(--ff-mincho); font-size: 22px; font-weight: 700; letter-spacing: .14em; }
 .seats__grid { display: grid; gap: 16px; max-width: none; }
-.seats__sold { margin-top: 8px; border-top: 1px solid var(--ink); border-bottom: 0; }
-.seats__title + .seats__grid + .seats__sold { margin-top: 48px; }
-.seats__sold .acc__inner { padding-top: 4px; }
+
+.seatgroup[hidden] { display: none; }
+.seatgroup + .seatgroup { margin-top: clamp(48px, 5vw, 72px); }
+.seatgroup__head {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.seatgroup__title { font-family: var(--ff-mincho); font-size: 24px; font-weight: 700; letter-spacing: .14em; line-height: 1.4; }
+.seatgroup__meta { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--ink-sub); line-height: 1.5; }
+.seatgroup__open, .seatgroup__closed { padding: 3px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+.seatgroup__open { background: var(--red); color: #fff; }
+.seatgroup__closed { border: 1px solid var(--line); }
+
+.seatgroup__more {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  margin-top: 20px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-size: 15px; font-weight: 700;
+  letter-spacing: .08em;
+  color: var(--ink);
+  transition: background .3s, border-color .3s;
+}
+.seatgroup__more::after {
+  content: "";
+  width: 8px; height: 8px; margin-top: -4px;
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform .3s var(--ease);
+}
+.seatgroup__more[aria-expanded="true"]::after { margin-top: 4px; transform: rotate(-135deg); }
+.seatgroup__more:hover { background: rgba(255, 255, 255, .06); border-color: var(--ink-sub); }
+.seatgroup__more[hidden] { display: none; }
 
 .seat {
   position: relative;
@@ -601,7 +690,8 @@ summary { cursor: pointer; }
   overflow: hidden;
   background: #f1efe9;
 }
-.seat__img img { width: 100%; height: 100%; object-fit: cover; }
+.seat__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+.seat:hover .seat__img img { transform: scale(1.05); }
 .seat__state {
   position: absolute; left: 0; bottom: 0; right: 0;
   padding: 4px;
@@ -676,6 +766,31 @@ summary { cursor: pointer; }
 }
 .seat__note { font-size: 13.5px; line-height: 1.75; color: var(--ink-sub); padding-left: 1em; text-indent: -1em; }
 
+/* 長い説明は折りたたむ */
+.seat__desc.is-clamped:not(.is-open) {
+  max-height: calc(1.85em * 3 + 14px);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent);
+          mask-image: linear-gradient(180deg, #000 55%, transparent);
+}
+.seat__toggle {
+  grid-column: 1 / -1;
+  justify-self: start;
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-top: 6px;
+  padding: 4px 0;
+  font-size: 14px; font-weight: 700;
+  line-height: 1.6;
+  color: var(--link);
+}
+.seat__toggle::after {
+  content: "";
+  width: 6px; height: 6px; margin-top: -3px;
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+.seat__toggle[aria-expanded="true"]::after { margin-top: 3px; transform: rotate(-135deg); }
+
 /* 完売 */
 .seat.is-soldout .seat__img img { filter: grayscale(.6); opacity: .85; }
 .seat.is-soldout .btn--buy {
@@ -691,13 +806,14 @@ summary { cursor: pointer; }
   .seats__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
   .seat { display: flex; flex-direction: column; padding: 0 0 22px; overflow: hidden; }
   .seat > :not(.seat__img) { margin-left: 22px; margin-right: 22px; }
-  .seat__img { align-self: stretch; aspect-ratio: 3 / 2; border-radius: 0; }
+  .seat__img { align-self: stretch; aspect-ratio: 16 / 9; border-radius: 0; }
   .seat__state { left: auto; right: 0; bottom: auto; top: 0; padding: 6px 14px; font-size: 12px; letter-spacing: .12em; }
   .seat__head { align-self: stretch; margin-top: 18px; }
   .seat__name { font-size: 20px; }
-  .seat__desc { order: 3; flex: 1 0 auto; }
+  .seat__desc { order: 3; }
+  .seat__toggle { order: 3; align-self: flex-start; }
   .seat__more { order: 4; align-self: flex-start; margin-top: 14px; }
-  .seat__actions { order: 5; margin-top: 18px; }
+  .seat__actions { order: 5; margin-top: auto; padding-top: 18px; }
 }
 @media (min-width: 1100px) {
   .seats__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
@@ -870,6 +986,9 @@ summary { cursor: pointer; }
    動きを減らす設定
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
+  .js .sec__title .char, .js .js-stagger > * { opacity: 1; transform: none; filter: none; }
+  .js .band { clip-path: none; }
+  .js .hero__progress { opacity: 1; }
   html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation: none !important;
