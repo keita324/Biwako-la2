@@ -162,95 +162,109 @@ summary { cursor: pointer; }
    ヒーロー
    -------------------------------------------------------------------------- */
 .hero {
-  position: relative;
-  min-height: 100vh;
-  min-height: 100svh;
-  display: flex; flex-direction: column;
-  align-items: center; justify-content: center;
-  gap: clamp(20px, 3.4vh, 36px);
-  padding: 72px 24px 96px;
-  text-align: center;
+  position: relative; z-index: 2;
+  display: flex; align-items: center;
+  height: 100vh; height: 100svh;
+  min-height: 640px;
+  background: var(--navy-900);
+  color: #fff;
+  overflow: hidden;
 }
-.hero::before {
+
+/* 背景写真（全画面） */
+.hero__bg { position: absolute; inset: 0; z-index: 0; }
+.hero__slide { position: absolute; inset: 0; opacity: 0; transition: opacity 2.4s ease; }
+.hero__slide.is-active { opacity: 1; }
+.hero__slide img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); }
+.hero__slide.is-active img, .hero__slide.is-leaving img { animation: slowzoom 14s linear forwards; }
+
+/* 文字が読めるように、左側と上下を暗くする */
+.hero::after {
   content: "";
-  position: absolute; inset: 0;
-  background: radial-gradient(ellipse 75% 60% at 50% 46%, rgba(7, 12, 35, .62), rgba(7, 12, 35, 0) 75%);
+  position: absolute; inset: 0; z-index: 1;
+  background:
+    linear-gradient(90deg, rgba(7, 12, 35, .88) 0%, rgba(7, 12, 35, .62) 36%, rgba(7, 12, 35, .08) 68%, rgba(7, 12, 35, 0) 100%),
+    linear-gradient(180deg, rgba(7, 12, 35, .6) 0, rgba(7, 12, 35, 0) 22%, rgba(7, 12, 35, 0) 72%, rgba(7, 12, 35, .7) 100%);
   pointer-events: none;
 }
-.hero > * { position: relative; }
 
-.hero__logo { width: min(440px, 86%, 60vh); }
+.hero__body {
+  position: relative; z-index: 2;
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+  gap: clamp(22px, 3.6vh, 40px);
+  width: 100%;
+  padding: 72px 24px 90px clamp(40px, 8vw, 150px);
+}
+
+.hero__logo { width: min(460px, 100%, 54vh); margin-left: -2%; }
 .hero__logo img { width: 100%; filter: drop-shadow(0 6px 26px rgba(7, 12, 35, .65)); }
 
 .hero__info { font-family: var(--ff-mincho); color: #fff; text-shadow: 0 2px 16px rgba(7, 12, 35, .85); }
-
-.hero__date {
-  display: flex; align-items: baseline; justify-content: center;
-  font-weight: 700;
-  line-height: 1.1;
-}
-.hero__year { font-size: clamp(16px, 4.2vw, 20px); letter-spacing: .12em; margin-right: .5em; font-weight: 500; }
-.hero__md { font-size: clamp(26px, 7.4vw, 36px); letter-spacing: .06em; color: #f3dda8; }
-.hero__md b { font-size: 1.75em; font-weight: 700; letter-spacing: 0; padding: 0 .04em; }
-.hero__dow { font-size: clamp(18px, 5vw, 24px); margin-left: .1em; }
-
-.hero__time {
-  margin-top: 14px;
-  font-size: clamp(19px, 5.2vw, 24px);
-  font-weight: 500;
-  letter-spacing: .14em;
-  line-height: 1.4;
-}
+.hero__date { display: flex; align-items: baseline; font-weight: 700; line-height: 1.1; }
+.hero__year { font-size: clamp(16px, 1.5vw, 22px); letter-spacing: .12em; margin-right: .6em; font-weight: 500; }
+.hero__md { font-size: clamp(28px, 2.9vw, 44px); letter-spacing: .06em; color: #f3dda8; }
+.hero__md b { font-size: 1.8em; font-weight: 700; letter-spacing: 0; padding: 0 .04em; }
+.hero__dow { font-size: clamp(18px, 1.8vw, 26px); margin-left: .1em; }
+.hero__time { margin-top: 16px; font-size: clamp(19px, 1.7vw, 25px); font-weight: 500; letter-spacing: .14em; line-height: 1.4; }
 .hero__venue {
   display: inline-block;
-  margin-top: 14px;
-  padding-top: 14px;
+  margin-top: 16px; padding-top: 16px;
   border-top: 1px solid rgba(255, 255, 255, .45);
-  font-size: clamp(14px, 3.8vw, 16px);
-  font-weight: 500;
-  letter-spacing: .26em;
-  line-height: 1.5;
+  font-size: clamp(14px, 1.15vw, 17px); font-weight: 500;
+  letter-spacing: .24em; line-height: 1.5;
 }
 
-.hero__cta { display: flex; flex-direction: column; align-items: center; gap: 18px; width: 100%; }
+.hero__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 32px; width: 100%; }
 
-.hero__scroll {
-  position: absolute; left: 50%; bottom: 20px;
-  transform: translateX(-50%);
+/* 写真の枚数と進み具合 */
+.hero__progress {
+  position: absolute; z-index: 2;
+  right: clamp(20px, 3vw, 48px); bottom: clamp(32px, 5vw, 56px);
+  display: flex; align-items: center; gap: 16px;
   font-family: var(--ff-latin);
-  font-style: italic;
-  font-size: 14px;
-  letter-spacing: .14em;
+  font-size: 15px;
+  letter-spacing: .1em;
   line-height: 1;
-  color: rgba(255, 255, 255, .85);
-  padding-bottom: 44px;
+  color: rgba(255, 255, 255, .8);
 }
-.hero__scroll::after {
+.hero__count b { font-weight: 600; color: #fff; }
+.hero__bars { display: flex; gap: 6px; }
+.hero__bars i { position: relative; width: 36px; height: 2px; background: rgba(255, 255, 255, .3); overflow: hidden; }
+.hero__bars i::after {
   content: "";
-  position: absolute; left: 50%; bottom: 0;
-  width: 1px; height: 36px;
-  background: linear-gradient(#fff, #fff) no-repeat top / 100% 100%;
-  animation: scrollline 2.4s var(--ease) infinite;
+  position: absolute; inset: 0;
+  background: var(--gold);
+  transform: scaleX(0); transform-origin: left;
 }
-@keyframes scrollline {
-  0%   { background-size: 100% 0; background-position: top; }
-  45%  { background-size: 100% 100%; background-position: top; }
-  55%  { background-size: 100% 100%; background-position: bottom; }
-  100% { background-size: 100% 0; background-position: bottom; }
-}
+.hero__bars i.is-done::after { transform: scaleX(1); }
+.hero__bars i.is-active::after { animation: bar 8s linear forwards; }
+@keyframes bar { to { transform: scaleX(1); } }
 
-@media (max-height: 640px) {
-  .hero__logo { width: min(300px, 70%); }
-  .hero__scroll { display: none; }
-  .hero { padding-bottom: 56px; }
+/* スマホ・タブレット：中央揃え */
+@media (max-width: 899px) {
+  .hero::after {
+    background:
+      radial-gradient(ellipse 95% 60% at 50% 48%, rgba(7, 12, 35, .62) 0%, rgba(7, 12, 35, .2) 100%),
+      linear-gradient(180deg, rgba(7, 12, 35, .55) 0, rgba(7, 12, 35, 0) 18%, rgba(7, 12, 35, 0) 78%, rgba(7, 12, 35, .6) 100%);
+  }
+  .hero__body { align-items: center; text-align: center; gap: 24px; padding: 84px 24px 72px; }
+  .hero__logo { width: min(300px, 78%, 40vh); margin-left: 0; }
+  .hero__date { justify-content: center; }
+  .hero__year { font-size: 16px; }
+  .hero__md { font-size: clamp(26px, 7.4vw, 34px); }
+  .hero__dow { font-size: 20px; }
+  .hero__time { margin-top: 12px; font-size: 20px; }
+  .hero__venue { margin-top: 12px; padding-top: 12px; font-size: 14px; }
+  .hero__cta { flex-direction: column; gap: 14px; }
+  .hero__progress { display: none; }
 }
 
 /* ヒーロー登場 */
-.js .hero__logo, .js .hero__info, .js .hero__cta, .js .hero__scroll { opacity: 0; }
+.js .hero__logo, .js .hero__info, .js .hero__cta, .js .hero__progress { opacity: 0; }
 .js .is-loaded .hero__logo { animation: logoin 1.8s var(--ease) .15s forwards; }
 .js .is-loaded .hero__info { animation: risein 1.2s var(--ease) .9s forwards; }
 .js .is-loaded .hero__cta  { animation: risein 1.2s var(--ease) 1.25s forwards; }
-.js .is-loaded .hero__scroll { animation: fadein 1.2s ease 2s forwards; }
+.js .is-loaded .hero__progress { animation: fadein 1.2s ease 2s forwards; }
 
 @keyframes logoin {
   from { opacity: 0; transform: scale(.94); filter: blur(10px); }
@@ -362,7 +376,7 @@ summary { cursor: pointer; }
 /* --------------------------------------------------------------------------
    波（ロゴの水面ラインに合わせた区切り）
    -------------------------------------------------------------------------- */
-.wave { position: relative; height: 60px; margin-top: -60px; }
+.wave { position: relative; height: 60px; margin-top: 0; }
 .wave svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .wave__fill { fill: var(--navy-800); }
 .wave__line { fill: none; stroke: var(--aqua); stroke-width: 2; vector-effect: non-scaling-stroke; opacity: .9; }
@@ -1115,7 +1129,7 @@ summary { cursor: pointer; }
     transition-duration: .01ms !important;
     transition-delay: 0s !important;
   }
-  .js .hero__logo, .js .hero__info, .js .hero__cta, .js .hero__scroll { opacity: 1; animation: none !important; }
+  .js .hero__logo, .js .hero__info, .js .hero__cta, .js .hero__progress { opacity: 1; animation: none !important; }
   .js .js-reveal { opacity: 1; transform: none; }
   .stage__embers { display: none; }
 }

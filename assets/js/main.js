@@ -18,12 +18,15 @@
      ------------------------------------------------------------------ */
   (function slides() {
     var items = $$('.stage__slide');
+    var heroItems = $$('.hero__slide');
+    var bars = $$('.hero__bars i');
+    var count = $('.hero__count b');
     var dots = $$('.side__dots i');
     if (items.length < 2) return;
 
-    // 2枚目以降はページ表示後に読み込む
+    // 2枚目以降と固定背景はページ表示後に読み込む
     window.addEventListener('load', function () {
-      items.forEach(function (el) {
+      items.concat(heroItems).forEach(function (el) {
         var img = $('img', el);
         if (img && img.dataset.src) { img.src = img.dataset.src; }
       });
@@ -34,14 +37,23 @@
     setInterval(function () {
       if (document.hidden) return;
       var next = (index + 1) % items.length;
-      var nextImg = $('img', items[next]);
+      var nextImg = $('img', heroItems[next] || items[next]);
       if (!nextImg || !nextImg.complete || !nextImg.naturalWidth) return;
 
-      var current = items[index];
-      current.classList.add('is-leaving');
-      current.classList.remove('is-active');
-      items[next].classList.add('is-active');
-      setTimeout(function () { current.classList.remove('is-leaving'); }, 2600);
+      // ファーストビューと固定背景を同時に切り替える
+      [items, heroItems].forEach(function (list) {
+        if (!list[next]) return;
+        var current = list[index];
+        current.classList.add('is-leaving');
+        current.classList.remove('is-active');
+        list[next].classList.add('is-active');
+        setTimeout(function () { current.classList.remove('is-leaving'); }, 2600);
+      });
+      bars.forEach(function (b, i) {
+        b.classList.toggle('is-active', i === next);
+        b.classList.toggle('is-done', i < next);
+      });
+      if (count) count.textContent = ('0' + (next + 1)).slice(-2);
 
       if (dots.length) {
         dots[index].classList.remove('is-active');
