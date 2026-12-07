@@ -54,30 +54,6 @@
   })();
 
   /* ------------------------------------------------------------------
-     中ほどの写真をスクロールに合わせて少し動かす
-     ------------------------------------------------------------------ */
-  (function parallax() {
-    var items = $$('.band');
-    if (!items.length || reduceMotion) return;
-    var ticking = false;
-    function update() {
-      ticking = false;
-      var vh = window.innerHeight;
-      items.forEach(function (el) {
-        var rect = el.getBoundingClientRect();
-        if (rect.bottom < -50 || rect.top > vh + 50) return;
-        var progress = (rect.top + rect.height / 2 - vh / 2) / (vh / 2 + rect.height / 2);
-        var img = $('img', el);
-        if (img) img.style.transform = 'translate3d(0,' + (progress * -9).toFixed(2) + '%,0)';
-      });
-    }
-    window.addEventListener('scroll', function () {
-      if (!ticking) { ticking = true; requestAnimationFrame(update); }
-    }, { passive: true });
-    update();
-  })();
-
-  /* ------------------------------------------------------------------
      ヘッダー：スクロールしたら背景をつける
      ------------------------------------------------------------------ */
   (function header() {
@@ -281,7 +257,7 @@
       });
     });
 
-    var targets = $$('.js-reveal, .js-stagger, .band');
+    var targets = $$('.js-reveal, .js-stagger');
     if (!('IntersectionObserver' in window) || reduceMotion) {
       targets.forEach(function (el) { el.classList.add('is-in'); });
       return;
